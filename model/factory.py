@@ -10,6 +10,9 @@ from langchain_core.language_models import chat_models
 
 from utils.config_handler import rag_conf
 
+from dotenv import load_dotenv
+load_dotenv()
+
 class BaseModelFactory(ABC):
 
     @abstractmethod

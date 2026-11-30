@@ -27,7 +27,7 @@ class VectorStoreService:
         )
 
     #创建并返回检索器
-    def get_retrieve(self):
+    def get_retriever(self):
         return self.vector_store.as_retriever(search_kwargs = {"k": chroma_conf["k"]})
 
 
@@ -77,7 +77,7 @@ class VectorStoreService:
 
         #获取知识库文件夹中所有符合要求的文件路径
         allowed_file_path: list[str] = listdir_with_allowed_type(
-            chroma_conf["data_path"], #知识库文件夹路径
+            get_abs_path(chroma_conf["data_path"]), #知识库文件夹路径
             tuple(chroma_conf["allow_knowledge_file_type"]), #允许的文件类型，转换为元组
         )
 
@@ -111,7 +111,7 @@ class VectorStoreService:
                     continue
 
                 #将内容存到向量库
-                self.vector_store.aadd_documents(split_document)
+                self.vector_store.add_documents(split_document)
 
                 #记录这个处理好的md5文件，避免下次重复处理
                 save_md5_hex(md5_hex)
