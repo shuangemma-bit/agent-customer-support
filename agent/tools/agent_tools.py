@@ -112,6 +112,7 @@ def generate_external_data():
                 }
 
 #工具6:查询指定用户指定月份的使用记录
+@tool(description="查询指定用户在指定月份的使用记录，月份格式为YYYY-MM")
 def fetch_external_data(user_id: str, month:str)-> str:
 
     generate_external_data()
@@ -136,4 +137,7 @@ def fill_context_for_report():
     return "fill_context_for_report已调用"
 
 if __name__ =='__main__':
-    print(fetch_external_data("1005","2025-06"))
+    print(fetch_external_data.invoke({
+        "user_id": "1005",
+        "month": "2025-06"
+    }))

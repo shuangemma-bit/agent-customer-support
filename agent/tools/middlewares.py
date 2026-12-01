@@ -39,7 +39,7 @@ def monitor_tool(
 
         logger.info(f"[tool monitor]工具{request.tool_call['name']}调用成功")
 
-        if result.tool_call['name'] == "fill_context_for_report":
+        if request.tool_call['name'] == "fill_context_for_report":
             #修改运行时上下文中的report标记
             request.runtime.context["report"] = True
 
