@@ -15,6 +15,8 @@ def load_prompt(prompt_key: str) -> str:
         logger.error(f"提示词加载失败：{e}")
         raise
 
+
+
 #加载系统提示词
 def load_system_prompts():
     return load_prompt("main_prompt_path")
@@ -26,6 +28,8 @@ def load_rag_summarize_prompts():
 #加载报告提示词
 def load_report_prompts():
     return load_prompt("report_prompt_path")
+
+
 
 system_prompt = load_system_prompts()
 rag_prompt = load_rag_summarize_prompts()

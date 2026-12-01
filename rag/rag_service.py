@@ -3,21 +3,27 @@
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from rag.vector_store import VectorStoreService
-from utils.prompt_loader import load_rag_prompts
+from utils.prompt_loader import rag_prompt
 from langchain_core.prompts import PromptTemplate
 from model.factory import chat_model
+
+def print_prompt(prompt):
+    print("=="*10)
+    print(prompt.to_string())
+    print("==" * 10)
+    return prompt
 
 class RagSummarizeService(object):
     def __init__(self):
         self.vector_store = VectorStoreService()
         self.retriever = self.vector_store.get_retriever()
-        self.prompt_text = load_rag_prompts()
+        self.prompt_text = rag_prompt
         self.prompt_template = PromptTemplate.from_template(self.prompt_text)
         self.model = chat_model
         self.chain = self._init_chain()
 
     def _init_chain(self):
-        chain = self.prompt_template | self.model | StrOutputParser()
+        chain = self.prompt_template |print_prompt |self.model | StrOutputParser()
         return chain
 
     def retriever_docs(self, query: str) -> list[Document]:
@@ -38,3 +44,8 @@ class RagSummarizeService(object):
                 "context": context,
             }
         )
+
+if __name__ =='__main__':
+    rag = RagSummarizeService()
+
+    print(rag.rag_summarize("小户型适合哪些机器人"))

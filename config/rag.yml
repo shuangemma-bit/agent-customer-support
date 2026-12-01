@@ -1,2 +1,2 @@
-chat_model_name: qwen3-max
+chat_model_name: deepseek-flash
 embedding_model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
