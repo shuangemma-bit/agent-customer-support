@@ -3,6 +3,8 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
       <sourceFolder url="file://$MODULE_DIR$/.venv312/lib/python3.12/site-packages" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/.venv312/lib/python3.12/site-packages/kubernetes/aio" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/.venv312/lib/python3.12/site-packages/langchain_classic/callbacks" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/.venv312" />
     </content>
