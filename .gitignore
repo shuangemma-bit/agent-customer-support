@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+.venv312/
+.venv_new/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
