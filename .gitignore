@@ -232,3 +232,21 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# Virtual environments
+.venv312/
+.venv_new/
+
+# IDE
+.idea/
+
+# macOS
+.DS_Store
+
+# Runtime data
+chroma_db/
+md5.text
+
+# AI coding tools (optional)
+.agents/
+.claude/
